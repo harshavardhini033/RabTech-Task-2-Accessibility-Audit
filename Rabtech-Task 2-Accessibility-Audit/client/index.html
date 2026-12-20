@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Audit Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #243247;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: #172b4d;
+            color: white;
+            padding: 12px;
+            z-index: 10;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 24px 7%;
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin-top: 8px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .score-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .score {
+            font-size: 38px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-top: 12px;
+        }
+
+        .findings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .finding {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .finding h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .finding p {
+            color: #64748b;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .priority {
+            display: inline-block;
+            color: #9a3412;
+            background: #ffedd5;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            margin-top: 30px;
+        }
+
+        :focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Accessibility Audit Dashboard</h1>
+        <p>RabTech Academy | Task 2 Project</p>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <section class="welcome">
+            <h2>Project Overview</h2>
+            <p>
+                Welcome to the Accessibility Audit Dashboard.
+                This project focuses on identifying website accessibility
+                issues and improving usability for everyone.
+            </p>
+        </section>
+
+        <section class="score-card" aria-labelledby="audit-score">
+            <h2 id="audit-score">Lighthouse Accessibility Score</h2>
+            <p class="score">50 / 100</p>
+            <p>Audit performed on the W3C demonstration website.</p>
+        </section>
+
+        <section aria-labelledby="findings-title">
+            <h2 id="findings-title">Accessibility Findings</h2>
+
+            <div class="findings">
+
+                <article class="finding">
+                    <h3>Missing Image Alt Text</h3>
+                    <p>Some images do not have alternative text.</p>
+                    <span class="priority">High Priority</span>
+                </article>
+
+                <article class="finding">
+                    <h3>Missing Form Labels</h3>
+                    <p>Some form controls do not have associated labels.</p>
+                    <span class="priority">High Priority</span>
+                </article>
+
+                <article class="finding">
+                    <h3>Unnamed Links</h3>
+                    <p>Some links do not have accessible names.</p>
+                    <span class="priority">High Priority</span>
+                </article>
+
+                <article class="finding">
+                    <h3>Colour Contrast</h3>
+                    <p>Some text does not have sufficient colour contrast.</p>
+                    <span class="priority">High Priority</span>
+                </article>
+
+                <article class="finding">
+                    <h3>Missing Language Attribute</h3>
+                    <p>The HTML document does not specify its language.</p>
+                    <span class="priority">Medium Priority</span>
+                </article>
+
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Audit Information</h2>
+            <p>
+                Website:
+                <a href="https://www.w3.org/WAI/demos/bad/before/home.html">
+                    W3C Accessibility Demo
+                </a>
+            </p>
+            <p>Testing methods: Lighthouse and keyboard navigation.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>RabTech Task 2 | Accessibility Audit Project</p>
+    </footer>
+
+</body>
+</html>
